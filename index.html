@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Operation</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <input type="text" placeholder="Enter the name" id="input">
+    <p id="result">Result will be display here.</p>
+    <div class="btn-container">
+
+        <button class="btn" onclick="totalword()">Total Words</button>
+        <button class="btn" onclick="totalcharacter()">Total characters</button>
+        <button class="btn" onclick="uppercase()">Uppercase</button>
+        <button class="btn" onclick="lowercase()">Lowercase</button>
+        <button class="btn" onclick="clearText()">Clear</button>
+    </div>
+
+    <script>
+        const inputelement = document.getElementById("input");
+        const resultelement = document.getElementById("result")
+
+        const totalword = () => {
+            const words = inputelement.value.split(" ");
+            resultelement.innerText = `Total Words: ${words.length}`;
+        };
+
+        const totalcharacter = () => {
+            const text = inputelement.value;
+            resultelement.innerText = `Length: ${inputelement.value.length}`;
+        };
+        const uppercase = () => {
+            resultelement.innerText = inputelement.value.toUpperCase();
+        };
+        const lowercase = () => {
+            resultelement.innerText = inputelement.value.toLowerCase();
+        };
+        const clearText = () => {
+            inputelement.value = "";
+            resultelement.innerText = "Result will be display here.";
+        };
+    </script>
+</body>
+
+</html>
